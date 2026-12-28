@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220" role="img" aria-label="NGINX Learning Roadmap">
+  <defs>
+    <linearGradient id="rmBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="220" rx="18" fill="url(#rmBg)" stroke="#1e293b" stroke-width="2"/>
+  <line x1="185" y1="86" x2="915" y2="86" stroke="url(#lineGrad)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Beginner -->
+  <g transform="translate(55, 36)">
+    <rect width="290" height="148" rx="14" fill="#06281f" stroke="#10b981" stroke-width="2"/>
+    <circle cx="145" cy="50" r="24" fill="#009639"/>
+    <text x="145" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#fff">1</text>
+    <text x="145" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#ecfdf5">Beginner · 12 Lessons</text>
+    <text x="145" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#a7f3d0">CLI, nginx.conf, Static Sites, Variables,</text>
+    <text x="145" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#a7f3d0">Error Pages, Downloads &amp; Snippets</text>
+  </g>
+
+  <!-- Intermediate -->
+  <g transform="translate(405, 36)">
+    <rect width="290" height="148" rx="14" fill="#082f2d" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="145" cy="50" r="24" fill="#0d9488"/>
+    <text x="145" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#fff">2</text>
+    <text x="145" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#f0fdfa">Intermediate · 12 Lessons</text>
+    <text x="145" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#99f6e4">Locations, Reverse Proxy, TLS, CORS,</text>
+    <text x="145" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#99f6e4">Uploads, Subpaths &amp; Basic Auth</text>
+  </g>
+
+  <!-- Advanced -->
+  <g transform="translate(755, 36)">
+    <rect width="290" height="148" rx="14" fill="#1e1538" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="145" cy="50" r="24" fill="#7c3aed"/>
+    <text x="145" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#fff">3</text>
+    <text x="145" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#f5f3ff">Advanced · 12 Lessons</text>
+    <text x="145" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ddd6fe">Cache, Rate Limits, HTTP/3, gRPC,</text>
+    <text x="145" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ddd6fe">Canary, mTLS, Metrics &amp; Docker</text>
+  </g>
+</svg>

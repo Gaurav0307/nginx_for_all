@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="NGINX for All">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06241d"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hex" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#009639"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <circle cx="34" cy="28" r="36" fill="#10b981" fill-opacity="0.16"/>
+  <polygon points="64,20 102,42 102,86 64,108 26,86 26,42" fill="url(#hex)" stroke="#6ee7b7" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M47 82 V46 L81 82 V46" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="102" cy="26" r="4.5" fill="#34d399"/>
+</svg>

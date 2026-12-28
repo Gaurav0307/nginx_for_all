@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check all JavaScript files
+        run: npm run check
+
+      - name: Run automated test suite
+        run: npm test
+
+      - name: Validate Compose config
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: docker build -t nginx-for-all:ci .
+
+      - name: Smoke test hardened container
+        run: |
+          docker run -d --name n4a-smoke --init --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -p 127.0.0.1:3000:3000 nginx-for-all:ci
+          sleep 2
+          curl -sf http://127.0.0.1:3000/api/health | grep -q '"status":"ok"'
+          docker rm -f n4a-smoke

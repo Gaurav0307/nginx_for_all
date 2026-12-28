@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font-scale="md" data-code-contrast="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Learn NGINX from Beginner to Advanced with zero confusion — plain-English analogies, line-by-line breakdowns, interactive sandbox, config studio, quizzes, and offline PWA support.">
+  <meta name="theme-color" content="#0b1220" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NGINX for All">
+  <title>NGINX for All — Zero-Confusion Offline Learning PWA</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=1.1.1">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=1.1.1">
+  <link rel="manifest" href="/manifest.json?v=1.1.1">
+
+  <!-- Synchronous theme + preferences init before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('n4a_theme');
+        var theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b1220');
+
+        var fontScale = localStorage.getItem('n4a_font_scale');
+        if (fontScale) document.documentElement.setAttribute('data-font-scale', fontScale);
+
+        var contrast = localStorage.getItem('n4a_code_contrast');
+        if (contrast) document.documentElement.setAttribute('data-code-contrast', contrast);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/styles.css?v=1.1.1">
+</head>
+<body>
+  <a href="#app" class="skip-link">Skip to main content</a>
+
+  <!-- Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="brand" data-nav aria-label="NGINX for All Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="url(#brandHex)"/>
+            <defs>
+              <linearGradient id="brandHex" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#009639"/>
+              </linearGradient>
+            </defs>
+            <path d="M12.5 23.5 V12.5 L23.5 23.5 V12.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">NGINX <span class="brand-accent">for All</span></span>
+      </a>
+
+      <!-- Desktop Sticky Nav (>= 1024px) -->
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/" data-nav data-route="home">Home</a>
+        <a href="/learn" data-nav data-route="learn">Learn</a>
+        <a href="/sandbox" data-nav data-route="sandbox">Sandbox</a>
+        <a href="/builder" data-nav data-route="builder">Studio</a>
+        <a href="/projects" data-nav data-route="projects">Projects</a>
+        <a href="/glossary" data-nav data-route="glossary">Glossary</a>
+        <a href="/cheatsheet" data-nav data-route="cheatsheet">Cheat Sheet</a>
+        <a href="/quiz" data-nav data-route="quiz">Quiz</a>
+        <a href="/profile" data-nav data-route="profile">Profile</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn search-trigger" id="openSearchBtn" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span class="search-shortcut" aria-hidden="true">Ctrl+K</span>
+        </button>
+
+        <div class="font-controls" role="group" aria-label="Reading font size">
+          <button type="button" class="icon-btn font-btn" id="fontDownBtn" aria-label="Decrease font size" title="Smaller text">A−</button>
+          <button type="button" class="icon-btn font-btn" id="fontUpBtn" aria-label="Increase font size" title="Larger text">A+</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="installBtn" hidden aria-label="Install app" title="Install app">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span id="themeIcon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" id="readingProgressBar" hidden aria-hidden="true"><div class="reading-progress-fill" id="readingProgressFill"></div></div>
+  </header>
+
+  <!-- Main SPA View Outlet -->
+  <main id="app" class="app-main" tabindex="-1">
+    <div class="loading-shell">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading NGINX for All…</p>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation (< 1024px, 5 thumb-friendly items) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="/" data-nav data-route="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/learn" data-nav data-route="learn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Learn</span>
+    </a>
+    <a href="/sandbox" data-nav data-route="sandbox">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Sandbox</span>
+    </a>
+    <a href="/builder" data-nav data-route="builder">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      <span>Studio</span>
+    </a>
+    <a href="/profile" data-nav data-route="profile">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Global Search Modal (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop" id="searchModal" hidden role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-panel search-panel">
+      <div class="search-modal-header">
+        <h2 id="searchModalTitle" class="sr-only">Global Search</h2>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="globalSearchInput" placeholder="Search lessons, directives, glossary, commands, tools…" autocomplete="off" spellcheck="false">
+        <button type="button" class="icon-btn" id="closeSearchBtn" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-modal-body" id="globalSearchResults"></div>
+      <div class="search-modal-footer">
+        <span>Offline-capable instant search</span>
+        <span>Press <kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Install Modal -->
+  <div class="modal-backdrop" id="iosInstallModal" hidden role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal-panel small-modal">
+      <div class="modal-head">
+        <h2 id="iosInstallTitle">Install NGINX for All on iOS</h2>
+        <button type="button" class="icon-btn" id="closeIosModalBtn" aria-label="Close">✕</button>
+      </div>
+      <ol class="ios-steps">
+        <li>Tap the <strong>Share</strong> button in Safari’s toolbar.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> — every lesson and tool will work 100% offline.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Service Worker Update Toast -->
+  <div class="update-toast" id="updateToast" hidden role="status" aria-live="polite">
+    <span>A newer version of NGINX for All is ready.</span>
+    <button type="button" class="btn btn-primary btn-sm" id="reloadSwBtn">Update now</button>
+  </div>
+
+  <!-- Generic Toast -->
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>NGINX for All</strong>
+        <span>Zero dependencies · 100% offline-first · Built for humans learning servers</span>
+      </div>
+      <div class="footer-links">
+        <a href="/glossary" data-nav>Glossary</a>
+        <a href="/cheatsheet" data-nav>Cheat Sheet</a>
+        <a href="/quiz" data-nav>Quizzes</a>
+        <a href="/projects" data-nav>Projects</a>
+        <a href="/profile" data-nav>Certificate</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Versioned zero-dependency client modules -->
+  <script src="/js/utils.js?v=1.1.1"></script>
+  <script src="/js/sandbox.js?v=1.1.1"></script>
+  <script src="/js/studio.js?v=1.1.1"></script>
+  <script src="/js/quiz.js?v=1.1.1"></script>
+  <script src="/js/profile.js?v=1.1.1"></script>
+  <script src="/js/app.js?v=1.1.1"></script>
+</body>
+</html>

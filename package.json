@@ -1,0 +1,25 @@
+{
+  "name": "nginx-for-all",
+  "version": "1.1.1",
+  "description": "Offline-first Progressive Web App to learn NGINX from Beginner to Advanced with zero external dependencies.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/app.test.js",
+    "generate-icons": "node scripts/generate-icons.js",
+    "check": "node --check server.js && node --check scripts/generate-icons.js && node --check data/index.js && node --check data/glossary.js && node --check data/cheatsheet.js && node --check data/quizzes.js && node --check data/projects.js && node --check data/tracks/beginner.js && node --check data/tracks/intermediate.js && node --check data/tracks/advanced.js && node --check public/sw.js && node --check public/js/utils.js && node --check public/js/sandbox.js && node --check public/js/studio.js && node --check public/js/quiz.js && node --check public/js/profile.js && node --check public/js/app.js && node --check tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "nginx",
+    "pwa",
+    "learning",
+    "offline-first",
+    "zero-dependencies",
+    "reverse-proxy"
+  ],
+  "license": "MIT"
+}
